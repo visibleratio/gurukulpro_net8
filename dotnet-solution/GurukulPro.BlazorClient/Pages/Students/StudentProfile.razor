@@ -1,0 +1,84 @@
+@page "/students/{Id:guid}"
+@inject ApiService Api
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Student Profile - GurukulPro</PageTitle>
+
+<div class="mb-3">
+    <a href="/students" class="btn btn-sm btn-outline-secondary">← Back to Students</a>
+</div>
+
+@if (_loading)
+{
+    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+}
+else if (_student is not null)
+{
+    <div class="row">
+        <div class="col-md-3 text-center">
+            @if (!string.IsNullOrEmpty(_student.PhotoUrl))
+            {
+                <img src="@_student.PhotoUrl" class="rounded-circle img-fluid mb-3" style="max-width:150px;" alt="Photo" />
+            }
+            else
+            {
+                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mx-auto mb-3" style="width:150px;height:150px;">
+                    <span class="text-white fs-1">@_student.FirstName[0]</span>
+                </div>
+            }
+            <h5>@_student.FullName</h5>
+            <span class="badge bg-@(_student.Status == "active" ? "success" : "secondary")">@_student.Status</span>
+        </div>
+        <div class="col-md-9">
+            <div class="card mb-3">
+                <div class="card-header fw-semibold">Academic Information</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4"><strong>Admission No:</strong><br/>@_student.AdmissionNumber</div>
+                        <div class="col-md-4"><strong>Class:</strong><br/>@_student.Class @_student.Section</div>
+                        <div class="col-md-4"><strong>Roll No:</strong><br/>@_student.RollNumber</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3">
+                <div class="card-header fw-semibold">Personal Information</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4"><strong>Gender:</strong><br/>@(_student.Gender ?? "-")</div>
+                        <div class="col-md-4"><strong>Date of Birth:</strong><br/>@(_student.DateOfBirth?.ToString("dd MMM yyyy") ?? "-")</div>
+                        <div class="col-md-4"><strong>Attendance:</strong><br/>@_student.Attendance</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header fw-semibold">Parent Information</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6"><strong>Father:</strong><br/>@(_student.FatherName ?? "-") &nbsp; @(_student.FatherPhone ?? "")</div>
+                        <div class="col-md-6"><strong>Mother:</strong><br/>@(_student.MotherName ?? "-")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Student not found.</div>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private StudentDto? _student;
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) { Nav.NavigateTo("/login"); return; }
+        try { _student = await Api.GetStudentAsync(Id); }
+        catch { }
+        _loading = false;
+    }
+}

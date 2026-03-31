@@ -1,0 +1,57 @@
+@page "/notices/create"
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Create Notice - GurukulPro</PageTitle>
+
+<div class="mb-3">
+    <a href="/notices" class="btn btn-sm btn-outline-secondary">← Back to Notices</a>
+</div>
+
+<h3 class="mb-4">📢 Create Notice</h3>
+
+<div class="card">
+    <div class="card-body">
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input @bind="_title" class="form-control" placeholder="Notice title..." />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Content</label>
+            <textarea @bind="_content" class="form-control" rows="6" placeholder="Notice content..."></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Designated To</label>
+            <select @bind="_designatedTo" class="form-select">
+                <option value="all">All</option>
+                <option value="students">Students</option>
+                <option value="staff">Staff</option>
+                <option value="parents">Parents</option>
+            </select>
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" @bind="_isDraft" class="form-check-input" id="draftCheck" />
+            <label class="form-check-label" for="draftCheck">Save as Draft</label>
+        </div>
+        <button class="btn btn-primary" @onclick="Save">Save Notice</button>
+    </div>
+</div>
+
+@code {
+    private string _title = string.Empty;
+    private string _content = string.Empty;
+    private string _designatedTo = "all";
+    private bool _isDraft = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) Nav.NavigateTo("/login");
+    }
+
+    private void Save()
+    {
+        // In a real scenario, call API to save
+        Nav.NavigateTo("/notices");
+    }
+}

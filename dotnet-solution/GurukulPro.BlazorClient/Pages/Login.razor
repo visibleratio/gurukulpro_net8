@@ -1,0 +1,65 @@
+@page "/login"
+@layout EmptyLayout
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+@using GurukulPro.BlazorClient.Models
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+    <div class="card shadow" style="width: 400px;">
+        <div class="card-body p-4">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">🏫 GurukulPro</h2>
+                <p class="text-muted">Sign in to your school dashboard</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(_error))
+            {
+                <div class="alert alert-danger">@_error</div>
+            }
+
+            <EditForm Model="_request" OnValidSubmit="HandleLogin">
+                <DataAnnotationsValidator />
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <InputText @bind-Value="_request.Email" class="form-control" placeholder="admin@school.com" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <InputText @bind-Value="_request.Password" type="password" class="form-control" placeholder="Enter password" />
+                </div>
+                <button type="submit" class="btn btn-primary w-100" disabled="@_loading">
+                    @(_loading ? "Signing in..." : "Sign In")
+                </button>
+            </EditForm>
+            <hr />
+            <p class="text-center mb-0">
+                Don't have an account? <a href="/signup">Register School</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private readonly LoginRequest _request = new();
+    private bool _loading;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (await AuthSvc.IsAuthenticatedAsync())
+            Nav.NavigateTo("/dashboard");
+    }
+
+    private async Task HandleLogin()
+    {
+        _loading = true;
+        _error = null;
+        var (success, error) = await AuthSvc.LoginAsync(_request);
+        if (success)
+            Nav.NavigateTo("/dashboard");
+        else
+            _error = error;
+        _loading = false;
+    }
+}

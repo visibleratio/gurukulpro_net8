@@ -1,0 +1,70 @@
+@page "/signup"
+@layout EmptyLayout
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+@using GurukulPro.BlazorClient.Models
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+    <div class="card shadow" style="width: 480px;">
+        <div class="card-body p-4">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">🏫 GurukulPro</h2>
+                <p class="text-muted">Register your school</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(_error))
+            {
+                <div class="alert alert-danger">@_error</div>
+            }
+
+            <EditForm Model="_request" OnValidSubmit="HandleRegister">
+                <DataAnnotationsValidator />
+                <div class="mb-3">
+                    <label class="form-label">School Name</label>
+                    <InputText @bind-Value="_request.SchoolName" class="form-control" placeholder="Springfield Elementary" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Admin Name</label>
+                    <InputText @bind-Value="_request.AdminName" class="form-control" placeholder="Principal Name" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Admin Email</label>
+                    <InputText @bind-Value="_request.AdminEmail" class="form-control" placeholder="admin@school.com" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <InputText @bind-Value="_request.Password" type="password" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone (optional)</label>
+                    <InputText @bind-Value="_request.Phone" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-primary w-100" disabled="@_loading">
+                    @(_loading ? "Creating..." : "Create School Account")
+                </button>
+            </EditForm>
+            <hr />
+            <p class="text-center mb-0">
+                Already have an account? <a href="/login">Sign In</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private readonly RegisterSchoolRequest _request = new();
+    private bool _loading;
+    private string? _error;
+
+    private async Task HandleRegister()
+    {
+        _loading = true;
+        _error = null;
+        var (success, error) = await AuthSvc.RegisterAsync(_request);
+        if (success)
+            Nav.NavigateTo("/dashboard");
+        else
+            _error = error;
+        _loading = false;
+    }
+}

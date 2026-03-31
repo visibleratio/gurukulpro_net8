@@ -1,0 +1,99 @@
+@page "/dashboard"
+@inject ApiService Api
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Dashboard - GurukulPro</PageTitle>
+
+<h3 class="mb-4">📊 Dashboard</h3>
+
+@if (_loading)
+{
+    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+}
+else if (_stats is not null)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Total Students</h5>
+                    <h2 class="display-6">@_stats.TotalStudents</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Total Staff</h5>
+                    <h2 class="display-6">@_stats.TotalStaff</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Pending Admissions</h5>
+                    <h2 class="display-6">@_stats.PendingAdmissions</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Fee Collected</h5>
+                    <h2 class="display-6">₹@_stats.TotalFeeCollected.ToString("N0")</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Teachers</h6>
+                    <h3>@_stats.TotalTeachers</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Fees Pending</h6>
+                    <h3 class="text-danger">₹@_stats.TotalFeesPending.ToString("N0")</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Active Bus Routes</h6>
+                    <h3>@_stats.ActiveBusRoutes</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">Could not load dashboard data. Please check API connectivity.</div>
+}
+
+@code {
+    private DashboardStatsDto? _stats;
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync())
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+        try { _stats = await Api.GetDashboardStatsAsync(); }
+        catch { /* handled by showing alert */ }
+        _loading = false;
+    }
+}

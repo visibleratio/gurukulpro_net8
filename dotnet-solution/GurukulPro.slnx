@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="GurukulPro.API/GurukulPro.API.csproj" />
+  <Project Path="GurukulPro.Application/GurukulPro.Application.csproj" />
+  <Project Path="GurukulPro.BlazorClient/GurukulPro.BlazorClient.csproj" />
+  <Project Path="GurukulPro.Domain/GurukulPro.Domain.csproj" />
+  <Project Path="GurukulPro.Infrastructure/GurukulPro.Infrastructure.csproj" />
+</Solution>

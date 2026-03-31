@@ -1,0 +1,46 @@
+@page "/notices"
+@inject ApiService Api
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Notices - GurukulPro</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>📢 Notices</h3>
+    <a href="/notices/create" class="btn btn-primary">+ Create Notice</a>
+</div>
+
+@if (_loading)
+{
+    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+}
+else if (_result is not null)
+{
+    @foreach (var notice in _result.Items)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5 class="card-title">@notice.Title</h5>
+                    <span class="badge bg-@(notice.Status == "published" ? "success" : "secondary")">@notice.Status</span>
+                </div>
+                <p class="card-text text-muted">@(notice.Content.Length > 150 ? notice.Content[..150] + "..." : notice.Content)</p>
+                <small class="text-muted">By @notice.CreatedBy · @notice.CreatedAt.ToString("dd MMM yyyy")</small>
+            </div>
+        </div>
+    }
+}
+
+@code {
+    private PagedResult<NoticeDto>? _result;
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) { Nav.NavigateTo("/login"); return; }
+        try { _result = await Api.GetNoticesAsync(); }
+        catch { }
+        _loading = false;
+    }
+}

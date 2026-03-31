@@ -1,0 +1,45 @@
+@page "/settings"
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Settings - GurukulPro</PageTitle>
+
+<h3 class="mb-4">⚙️ Settings</h3>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>🏫 School Profile</h5>
+                <p class="text-muted small">Update school name, address and contact information.</p>
+                <button class="btn btn-outline-primary btn-sm">Manage</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>🎓 Academic Settings</h5>
+                <p class="text-muted small">Configure academic year, class structure and grading system.</p>
+                <button class="btn btn-outline-primary btn-sm">Manage</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>💳 Finance Settings</h5>
+                <p class="text-muted small">Configure currency, payment methods and fee rules.</p>
+                <button class="btn btn-outline-primary btn-sm">Manage</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) Nav.NavigateTo("/login");
+    }
+}

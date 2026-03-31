@@ -1,0 +1,41 @@
+@page "/transport"
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Transport - GurukulPro</PageTitle>
+
+<h3 class="mb-4">🚌 Transport</h3>
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item"><button class="nav-link @(_tab == "routes" ? "active" : "")" @onclick='() => _tab = "routes"'>Bus Routes</button></li>
+    <li class="nav-item"><button class="nav-link @(_tab == "vehicles" ? "active" : "")" @onclick='() => _tab = "vehicles"'>Vehicles</button></li>
+</ul>
+
+@if (_tab == "routes")
+{
+    <div class="card">
+        <div class="card-header">Bus Routes</div>
+        <div class="card-body">
+            <p class="text-muted">Manage bus routes, stops and driver assignments.</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-header">Vehicles</div>
+        <div class="card-body">
+            <p class="text-muted">Manage school vehicles and their details.</p>
+        </div>
+    </div>
+}
+
+@code {
+    private string _tab = "routes";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) Nav.NavigateTo("/login");
+    }
+}

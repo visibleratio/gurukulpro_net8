@@ -1,0 +1,69 @@
+@page "/staff/{Id:guid}"
+@inject ApiService Api
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Staff Profile - GurukulPro</PageTitle>
+
+<div class="mb-3">
+    <a href="/staff" class="btn btn-sm btn-outline-secondary">← Back to Staff</a>
+</div>
+
+@if (_loading)
+{
+    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+}
+else if (_staff is not null)
+{
+    <div class="row">
+        <div class="col-md-3 text-center">
+            <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center mx-auto mb-3" style="width:150px;height:150px;">
+                <span class="text-white fs-1">@_staff.FullName[0]</span>
+            </div>
+            <h5>@_staff.FullName</h5>
+            <p class="text-muted">@_staff.Role</p>
+        </div>
+        <div class="col-md-9">
+            <div class="card mb-3">
+                <div class="card-header fw-semibold">Employment Details</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4"><strong>Employee ID:</strong><br/>@_staff.EmployeeId</div>
+                        <div class="col-md-4"><strong>Category:</strong><br/>@_staff.Category</div>
+                        <div class="col-md-4"><strong>Type:</strong><br/>@_staff.EmploymentType</div>
+                        <div class="col-md-4 mt-2"><strong>Department:</strong><br/>@(_staff.Department ?? "-")</div>
+                        <div class="col-md-4 mt-2"><strong>Date of Joining:</strong><br/>@(_staff.DateOfJoining?.ToString("dd MMM yyyy") ?? "-")</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header fw-semibold">Contact</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4"><strong>Phone:</strong><br/>@(_staff.ContactNumber ?? "-")</div>
+                        <div class="col-md-4"><strong>Email:</strong><br/>@(_staff.Email ?? "-")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Staff member not found.</div>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private StaffDto? _staff;
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) { Nav.NavigateTo("/login"); return; }
+        try { _staff = await Api.GetStaffMemberAsync(Id); }
+        catch { }
+        _loading = false;
+    }
+}

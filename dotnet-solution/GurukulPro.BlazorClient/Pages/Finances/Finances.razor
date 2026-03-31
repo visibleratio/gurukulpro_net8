@@ -1,0 +1,51 @@
+@page "/finances"
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Finances - GurukulPro</PageTitle>
+
+<h3 class="mb-4">💰 Finances</h3>
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item"><button class="nav-link @(_tab == "fee-types" ? "active" : "")" @onclick='() => _tab = "fee-types"'>Fee Types</button></li>
+    <li class="nav-item"><button class="nav-link @(_tab == "fee-records" ? "active" : "")" @onclick='() => _tab = "fee-records"'>Fee Records</button></li>
+    <li class="nav-item"><button class="nav-link @(_tab == "expenses" ? "active" : "")" @onclick='() => _tab = "expenses"'>Expenses</button></li>
+</ul>
+
+@if (_tab == "fee-types")
+{
+    <div class="card">
+        <div class="card-header">Fee Types - Configure fee categories for your school</div>
+        <div class="card-body">
+            <p class="text-muted">Fee types are loaded from the API. Configure tuition, bus, lab fees etc.</p>
+        </div>
+    </div>
+}
+else if (_tab == "fee-records")
+{
+    <div class="card">
+        <div class="card-header">Fee Records - Track student payments</div>
+        <div class="card-body">
+            <p class="text-muted">View and record student fee payments here.</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-header">Expenses - Track school expenditure</div>
+        <div class="card-body">
+            <p class="text-muted">Record and view school expenses here.</p>
+        </div>
+    </div>
+}
+
+@code {
+    private string _tab = "fee-types";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) Nav.NavigateTo("/login");
+    }
+}

@@ -1,0 +1,92 @@
+@page "/staff"
+@inject ApiService Api
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Staff - GurukulPro</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>👨‍🏫 Staff</h3>
+    <div>
+        <select class="form-select form-select-sm" @onchange="OnCategoryChange">
+            <option value="">All Categories</option>
+            <option value="teaching">Teaching</option>
+            <option value="non-teaching">Non-Teaching</option>
+        </select>
+    </div>
+</div>
+
+@if (_loading)
+{
+    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+}
+else if (_result is not null)
+{
+    <div class="row g-3">
+        @foreach (var staff in _result.Items)
+        {
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center me-3" style="width:48px;height:48px;">
+                                <span class="text-white fw-bold">@staff.FullName[0]</span>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">@staff.FullName</h6>
+                                <small class="text-muted">@staff.Role</small>
+                            </div>
+                        </div>
+                        <p class="mb-1"><small>🪪 @staff.EmployeeId</small></p>
+                        <p class="mb-1"><small>🏢 @(staff.Department ?? "-")</small></p>
+                        <p class="mb-0"><small>📧 @(staff.Email ?? "-")</small></p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="/staff/@staff.Id" class="btn btn-sm btn-outline-primary w-100">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <span class="text-muted">Showing @_result.Items.Count() of @_result.TotalCount staff</span>
+        <div>
+            <button class="btn btn-sm btn-outline-secondary me-1" @onclick="PreviousPage" disabled="@(_page <= 1)">← Prev</button>
+            <span>Page @_page of @_result.TotalPages</span>
+            <button class="btn btn-sm btn-outline-secondary ms-1" @onclick="NextPage" disabled="@(_page >= _result.TotalPages)">Next →</button>
+        </div>
+    </div>
+}
+
+@code {
+    private PagedResult<StaffDto>? _result;
+    private bool _loading = true;
+    private int _page = 1;
+    private string? _category;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) { Nav.NavigateTo("/login"); return; }
+        await LoadStaff();
+    }
+
+    private async Task LoadStaff()
+    {
+        _loading = true;
+        try { _result = await Api.GetStaffAsync(_page, 20, _category); }
+        catch { }
+        _loading = false;
+    }
+
+    private async Task OnCategoryChange(ChangeEventArgs e)
+    {
+        _category = e.Value?.ToString();
+        _page = 1;
+        await LoadStaff();
+    }
+
+    private async Task PreviousPage() { if (_page > 1) { _page--; await LoadStaff(); } }
+    private async Task NextPage() { _page++; await LoadStaff(); }
+}

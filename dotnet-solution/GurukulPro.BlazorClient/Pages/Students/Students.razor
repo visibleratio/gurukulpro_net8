@@ -1,0 +1,100 @@
+@page "/students"
+@inject ApiService Api
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Students - GurukulPro</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>👨‍🎓 Students</h3>
+</div>
+
+@if (_loading)
+{
+    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+}
+else if (_result is not null)
+{
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Admission No.</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>Roll No.</th>
+                        <th>Status</th>
+                        <th>Fees</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in _result.Items)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(student.PhotoUrl))
+                                {
+                                    <img src="@student.PhotoUrl" class="rounded-circle me-2" width="32" height="32" alt="Photo" />
+                                }
+                                @student.FullName
+                            </td>
+                            <td>@student.AdmissionNumber</td>
+                            <td>@student.Class</td>
+                            <td>@student.Section</td>
+                            <td>@student.RollNumber</td>
+                            <td>
+                                <span class="badge bg-@(student.Status == "active" ? "success" : "secondary")">
+                                    @student.Status
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-@(student.Fees == "paid" ? "success" : "warning")">
+                                    @student.Fees
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/students/@student.Id" class="btn btn-sm btn-outline-primary">View</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <span class="text-muted">Showing @_result.Items.Count() of @_result.TotalCount students</span>
+        <div>
+            <button class="btn btn-sm btn-outline-secondary me-1" @onclick="PreviousPage" disabled="@(_page <= 1)">← Prev</button>
+            <span>Page @_page of @_result.TotalPages</span>
+            <button class="btn btn-sm btn-outline-secondary ms-1" @onclick="NextPage" disabled="@(_page >= _result.TotalPages)">Next →</button>
+        </div>
+    </div>
+}
+
+@code {
+    private PagedResult<StudentDto>? _result;
+    private bool _loading = true;
+    private int _page = 1;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) { Nav.NavigateTo("/login"); return; }
+        await LoadStudents();
+    }
+
+    private async Task LoadStudents()
+    {
+        _loading = true;
+        try { _result = await Api.GetStudentsAsync(_page); }
+        catch { }
+        _loading = false;
+    }
+
+    private async Task PreviousPage() { if (_page > 1) { _page--; await LoadStudents(); } }
+    private async Task NextPage() { _page++; await LoadStudents(); }
+}

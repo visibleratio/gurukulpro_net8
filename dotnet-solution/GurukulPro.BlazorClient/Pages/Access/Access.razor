@@ -1,0 +1,23 @@
+@page "/access"
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Access Control - GurukulPro</PageTitle>
+
+<h3 class="mb-4">🔐 Access Control</h3>
+
+<div class="card">
+    <div class="card-header">Staff Access Management</div>
+    <div class="card-body">
+        <p class="text-muted">Assign roles and access permissions to staff members.</p>
+        <p class="text-muted">Staff can be granted access to specific modules such as Students, Finances, Transport, and Notices.</p>
+    </div>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) Nav.NavigateTo("/login");
+    }
+}

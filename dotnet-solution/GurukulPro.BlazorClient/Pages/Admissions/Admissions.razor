@@ -1,0 +1,86 @@
+@page "/admissions"
+@inject ApiService Api
+@inject AuthService AuthSvc
+@inject NavigationManager Nav
+
+<PageTitle>Admissions - GurukulPro</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>📋 Admissions</h3>
+    <div>
+        <select class="form-select form-select-sm" @onchange="OnStatusChange">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+        </select>
+    </div>
+</div>
+
+@if (_loading)
+{
+    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+}
+else if (_result is not null)
+{
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Parent Name</th>
+                        <th>Class Applied</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Applied On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var admission in _result.Items)
+                    {
+                        <tr>
+                            <td>@admission.StudentName</td>
+                            <td>@admission.ParentName</td>
+                            <td>@admission.ClassApplied</td>
+                            <td>@(admission.ParentPhone ?? "-")</td>
+                            <td>
+                                <span class="badge bg-@(admission.Status switch { "approved" => "success", "rejected" => "danger", _ => "warning" })">
+                                    @admission.Status
+                                </span>
+                            </td>
+                            <td>@admission.CreatedAt.ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@code {
+    private PagedResult<AdmissionDto>? _result;
+    private bool _loading = true;
+    private string? _status;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthSvc.InitializeAsync();
+        if (!await AuthSvc.IsAuthenticatedAsync()) { Nav.NavigateTo("/login"); return; }
+        await LoadAdmissions();
+    }
+
+    private async Task LoadAdmissions()
+    {
+        _loading = true;
+        try { _result = await Api.GetAdmissionsAsync(1, 20, _status); }
+        catch { }
+        _loading = false;
+    }
+
+    private async Task OnStatusChange(ChangeEventArgs e)
+    {
+        _status = e.Value?.ToString();
+        await LoadAdmissions();
+    }
+}

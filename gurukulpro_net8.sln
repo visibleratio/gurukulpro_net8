@@ -1,0 +1,57 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "dotnet-solution", "dotnet-solution", "{F8893B82-D906-1E9F-9FCF-CEB954A1CE3B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GurukulPro.BlazorClient", "dotnet-solution\GurukulPro.BlazorClient\GurukulPro.BlazorClient.csproj", "{724CC5C7-4BB2-2CA5-A5FB-745B7577AA66}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GurukulPro.Domain", "dotnet-solution\GurukulPro.Domain\GurukulPro.Domain.csproj", "{AF2A94CF-E298-72DF-4141-150CFEE22A11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GurukulPro.Infrastructure", "dotnet-solution\GurukulPro.Infrastructure\GurukulPro.Infrastructure.csproj", "{7B3A5876-F505-B27A-C137-45B179332FE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GurukulPro.Application", "dotnet-solution\GurukulPro.Application\GurukulPro.Application.csproj", "{4BB40F8B-6D11-D875-4149-962A61145E63}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GurukulPro.API", "dotnet-solution\GurukulPro.API\GurukulPro.API.csproj", "{6B3872D2-C531-AE0B-1D9D-C835D876009D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{724CC5C7-4BB2-2CA5-A5FB-745B7577AA66}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{724CC5C7-4BB2-2CA5-A5FB-745B7577AA66}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{724CC5C7-4BB2-2CA5-A5FB-745B7577AA66}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{724CC5C7-4BB2-2CA5-A5FB-745B7577AA66}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF2A94CF-E298-72DF-4141-150CFEE22A11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF2A94CF-E298-72DF-4141-150CFEE22A11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF2A94CF-E298-72DF-4141-150CFEE22A11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF2A94CF-E298-72DF-4141-150CFEE22A11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B3A5876-F505-B27A-C137-45B179332FE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B3A5876-F505-B27A-C137-45B179332FE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B3A5876-F505-B27A-C137-45B179332FE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B3A5876-F505-B27A-C137-45B179332FE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4BB40F8B-6D11-D875-4149-962A61145E63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BB40F8B-6D11-D875-4149-962A61145E63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BB40F8B-6D11-D875-4149-962A61145E63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BB40F8B-6D11-D875-4149-962A61145E63}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B3872D2-C531-AE0B-1D9D-C835D876009D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B3872D2-C531-AE0B-1D9D-C835D876009D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B3872D2-C531-AE0B-1D9D-C835D876009D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B3872D2-C531-AE0B-1D9D-C835D876009D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{724CC5C7-4BB2-2CA5-A5FB-745B7577AA66} = {F8893B82-D906-1E9F-9FCF-CEB954A1CE3B}
+		{AF2A94CF-E298-72DF-4141-150CFEE22A11} = {F8893B82-D906-1E9F-9FCF-CEB954A1CE3B}
+		{7B3A5876-F505-B27A-C137-45B179332FE3} = {F8893B82-D906-1E9F-9FCF-CEB954A1CE3B}
+		{4BB40F8B-6D11-D875-4149-962A61145E63} = {F8893B82-D906-1E9F-9FCF-CEB954A1CE3B}
+		{6B3872D2-C531-AE0B-1D9D-C835D876009D} = {F8893B82-D906-1E9F-9FCF-CEB954A1CE3B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {838DFCC0-396C-4C2A-8D31-072E80C0057B}
+	EndGlobalSection
+EndGlobal
