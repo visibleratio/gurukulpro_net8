@@ -18,7 +18,15 @@ public class Repository<T> : IRepository<T> where T : class
 
     public async Task<T?> GetByIdAsync(Guid id)
     {
-        return await _dbSet.FindAsync(id);
+        try
+        {
+            return await _dbSet.FindAsync(id);
+        }
+        catch(Exception ex)
+        {
+            Console.WriteLine("Error",ex);
+        }
+        return null;
     }
 
     public async Task<IEnumerable<T>> GetAllAsync()

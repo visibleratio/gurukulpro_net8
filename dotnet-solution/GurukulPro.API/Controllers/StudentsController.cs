@@ -8,7 +8,7 @@ namespace GurukulPro.API.Controllers;
 
 [ApiController]
 [Route("api/students")]
-[Authorize]
+//[Authorize]
 public class StudentsController : ControllerBase
 {
     private readonly IStudentService _studentService;
